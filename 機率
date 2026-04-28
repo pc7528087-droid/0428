@@ -1,0 +1,60 @@
+// 1. 定義父類別，負責統一輸出格式
+class ProbabilityPage {
+    int pageNum;
+    String title;
+    String content;
+
+    ProbabilityPage(int pageNum, String title, String content) {
+        this.pageNum = pageNum;
+        this.title = title;
+        this.content = content;
+    }
+
+    void display() {
+        System.out.println(String.format("[%02d] 主題：%s", pageNum, title));
+        System.out.println("     內容：" + content);
+        System.out.println("--------------------------------------------------");
+    }
+}
+
+// 2. 建立 13 個獨立的類別物件
+class Page1 extends ProbabilityPage { Page1() { super(1, "機率概論", "介紹隨機實驗、樣本空間 (S) 與事件 (E)。"); } }
+class Page2 extends ProbabilityPage { Page2() { super(2, "機率三大公設", "1. P(A)>=0; 2. P(S)=1; 3. 互斥事件機率相加。"); } }
+class Page3 extends ProbabilityPage { Page3() { super(3, "古典機率", "所有樣本點發生機率均等，P(A) = |A| / |S|。"); } }
+class Page4 extends ProbabilityPage { Page4() { super(4, "條件機率", "已知 B 發生下 A 的機率：P(A|B) = P(AnB) / P(B)。"); } }
+class Page5 extends ProbabilityPage { Page5() { super(5, "貝氏定理", "利用已知條件更新先驗機率，計算後驗機率。"); } }
+class Page6 extends ProbabilityPage { Page6() { super(6, "獨立事件", "若 P(AnB) = P(A)P(B)，則 A, B 相互獨立。"); } }
+class Page7 extends ProbabilityPage { Page7() { super(7, "互補事件", "事件 A 不發生的機率 P(A') = 1 - P(A)。"); } }
+class Page8 extends ProbabilityPage { Page8() { super(8, "聯集公式", "P(AuB) = P(A) + P(B) - P(AnB)。"); } }
+class Page9 extends ProbabilityPage { Page9() { super(9, "交集公式", "P(AnB) = P(A) * P(B|A)，衡量兩事件同時發生。"); } }
+class Page10 extends ProbabilityPage { Page10() { super(10, "全機率定理", "將複雜事件拆解為多個互斥事件的機率總和。"); } }
+class Page11 extends ProbabilityPage { Page11() { super(11, "期望值 (E)", "隨機變數長期試驗下的平均結果。"); } }
+class Page12 extends ProbabilityPage { Page12() { super(12, "變異數 (V)", "衡量隨機變數與期望值的離散程度。"); } }
+class Page13 extends ProbabilityPage { Page13() { super(13, "隨機變數", "將實驗結果映射到實數軸上的函數。"); } }
+
+// 3. 主程式類別
+public class ProbabilityAssignment {
+    public static void main(String[] args) {
+        // 模擬截圖中的初始化提示
+        System.out.println("==================================================");
+        System.out.println("      正在初始化 13 個類別物件...請稍候...      ");
+        System.out.println("==================================================\n");
+
+        // 依序建立並顯示 13 個物件
+        new Page1().display();
+        new Page2().display();
+        new Page3().display();
+        new Page4().display();
+        new Page5().display();
+        new Page6().display();
+        new Page7().display();
+        new Page8().display();
+        new Page9().display();
+        new Page10().display();
+        new Page11().display();
+        new Page12().display();
+        new Page13().display();
+
+        System.out.println("作業完成：已成功建立並顯示 13 個講義物件。");
+    }
+}
